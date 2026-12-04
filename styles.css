@@ -7,7 +7,7 @@
   --paper: #f7f6f2;
   --white: #fffefa;
   --ink: #232d29;
-  --muted: #6b7167;
+  --muted: #5f665b;
   --blue: #304cce;
   --red: #b94a56;
   --line: #dbded4;
@@ -375,7 +375,7 @@ summary:focus-visible {
   gap: 12px;
   padding: 19px 23px;
   border-bottom: 1px solid #ffffff18;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.11em;
   color: #bcc7bd;
 }
@@ -431,7 +431,7 @@ summary:focus-visible {
   align-items: center;
 }
 .preview-title span:last-child {
-  font-size: 9px;
+  font-size: 10px;
   color: var(--muted);
   letter-spacing: 0.03em;
 }
@@ -444,7 +444,7 @@ summary:focus-visible {
 }
 .demo-stats small {
   display: block;
-  font-size: 9px;
+  font-size: 10px;
   color: var(--muted);
 }
 .demo-stats b {
@@ -479,7 +479,7 @@ summary:focus-visible {
   justify-content: space-between;
   padding: 12px 15px;
   border-top: 1px solid #e1e5d9;
-  font-size: 10px;
+  font-size: 11px;
 }
 .demo-controls select {
   font-size: 11px;
@@ -511,7 +511,7 @@ summary:focus-visible {
 .dm-row small {
   display: block;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12px;
   margin-top: 2px;
   line-height: 1.45;
 }
@@ -519,7 +519,7 @@ summary:focus-visible {
   border-bottom: 0;
 }
 .dm-action {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--blue);
   background: var(--white);
   border: 1px solid #c9d0e8;
@@ -535,7 +535,7 @@ summary:focus-visible {
   color: #596c44;
   border-radius: 3px;
   padding: 3px 7px;
-  font-size: 9px;
+  font-size: 10px;
   white-space: nowrap;
   justify-self: end;
 }
@@ -572,7 +572,7 @@ summary:focus-visible {
   text-align: right;
 }
 .dm-label {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   color: var(--muted);
   text-transform: uppercase;
@@ -600,7 +600,7 @@ summary:focus-visible {
 }
 .dm-facts > div > span:first-child {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   padding-top: 2px;
 }
 .dm-draft {
@@ -614,7 +614,7 @@ summary:focus-visible {
   margin: 6px 0 8px;
 }
 .dm-note {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--muted);
   line-height: 1.5;
   margin: 0 0 8px;
@@ -623,7 +623,7 @@ summary:focus-visible {
   margin-bottom: 0;
 }
 .dm-flag {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: #7c5f1f;
   background: #f6efdc;
   border-radius: 3px;
@@ -649,7 +649,7 @@ summary:focus-visible {
   text-align: right;
   font-weight: 500;
   color: var(--muted);
-  font-size: 9.5px;
+  font-size: 10px;
   padding: 0 0 4px 8px;
   border-bottom: 1px solid #dce1d5;
 }
@@ -672,7 +672,7 @@ summary:focus-visible {
 .dm-table td small {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 2px;
 }
 .dm-table tr.total td {
@@ -736,7 +736,7 @@ summary:focus-visible {
 .dm-foot {
   padding: 9px 15px;
   border-top: 1px solid #e1e5d9;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -752,7 +752,7 @@ summary:focus-visible {
   font-size: 11px;
 }
 .demo-result {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--blue);
   max-width: 220px;
   line-height: 1.4;
@@ -768,7 +768,7 @@ summary:focus-visible {
   min-height: 91px;
 }
 .experience-strip span:first-child {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   max-width: 145px;
   line-height: 1.7;
@@ -929,13 +929,13 @@ summary:focus-visible {
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   line-height: 1.5;
 }
 .project-meta span:last-child {
-  font-size: 8px;
+  font-size: 11px;
   text-align: right;
   max-width: 90px;
 }
@@ -974,12 +974,12 @@ summary:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.06em;
-  color: #6f7869;
+  color: var(--muted);
 }
 .artifact-label span {
-  font-size: 7px;
+  font-size: 10px;
 }
 .market-art h4 {
   font: 25px/1.1 var(--serif);
@@ -990,7 +990,7 @@ summary:focus-visible {
   grid-template-columns: 15px 76px 1fr 20px;
   gap: 7px;
   align-items: center;
-  font-size: 9px;
+  font-size: 10px;
   margin: 14px 0;
 }
 .art-bar-row span {
@@ -1013,7 +1013,7 @@ summary:focus-visible {
   font-weight: 500;
 }
 .market-art > p {
-  font-size: 9px;
+  font-size: 10px;
   margin-top: 13px;
   color: var(--muted);
 }
@@ -1043,12 +1043,12 @@ summary:focus-visible {
 }
 .mail-item small {
   display: block;
-  font-size: 9px;
+  font-size: 10px;
   color: var(--muted);
 }
 .mail-item i {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 10px;
   font-style: normal;
   color: var(--muted);
 }
@@ -1138,7 +1138,7 @@ summary:focus-visible {
   line-height: 1.5;
 }
 .explorer-options button > span:first-child {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 .explorer-options button > span:last-child {
@@ -1160,7 +1160,7 @@ summary:focus-visible {
   flex-direction: column;
 }
 .explorer-panel > .eyebrow {
-  font-size: 10px;
+  font-size: 11px;
 }
 .explorer-panel h3 {
   font: 35px/1.1 var(--serif);
@@ -1219,7 +1219,7 @@ summary:focus-visible {
   border-bottom: 1px solid #c8cebf;
 }
 .explorer-foot {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 13px;
 }
@@ -1423,12 +1423,18 @@ details > div {
 }
 .footer-contact span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
+}
+.footer nav a,
+.footer-contact a,
+.footer-bottom a {
+  padding-block: 4px;
+  margin-block: -4px;
 }
 .footer-bottom {
   border-top: 1px solid var(--line);
   padding-top: 22px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -1519,7 +1525,7 @@ details > div {
   flex-direction: column;
 }
 .offer-card .eyebrow {
-  font-size: 10px;
+  font-size: 11px;
 }
 .offer-card h3 {
   font: 34px/1.1 var(--serif);
@@ -1682,7 +1688,7 @@ details > div {
   padding-top: 18px;
 }
 .featured-case .project-meta {
-  font-size: 10px;
+  font-size: 11px;
   justify-content: flex-start;
   gap: 20px;
 }
@@ -1913,7 +1919,7 @@ details > div {
   border-radius: 5px;
 }
 .case-example > span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: #b3c4a8;
   display: block;
@@ -2178,7 +2184,7 @@ form textarea {
   padding: 28px;
 }
 .foundation-grid .eyebrow {
-  font-size: 10px;
+  font-size: 11px;
 }
 .foundation-grid h3 {
   font: 28px/1.15 var(--serif);
@@ -2346,7 +2352,7 @@ dialog.image-dialog img {
     padding-inline: 12px;
   }
   .demo-tabs button {
-    font-size: 10px;
+    font-size: 11px;
     padding: 8px;
   }
   .demo-footer .hand {
@@ -2375,10 +2381,10 @@ dialog.image-dialog img {
     padding-top: 35px;
   }
   .project-meta {
-    font-size: 8px;
+    font-size: 11px;
   }
   .project-meta span:last-child {
-    font-size: 7px;
+    font-size: 11px;
   }
   .project-card-content {
     padding: 21px;
@@ -2388,17 +2394,17 @@ dialog.image-dialog img {
   }
   .art-bar-row {
     grid-template-columns: 12px 66px 1fr 16px;
-    font-size: 8px;
+    font-size: 10px;
     gap: 5px;
   }
   .mail-item {
     padding: 9px;
   }
   .mail-item b {
-    font-size: 10px;
+    font-size: 11px;
   }
   .mail-item small {
-    font-size: 8px;
+    font-size: 10px;
   }
   .about-teaser {
     gap: 65px;
@@ -2459,7 +2465,7 @@ dialog.image-dialog img {
     font-size: 53px;
   }
   .hero-copy .eyebrow {
-    font-size: 10px;
+    font-size: 11px;
   }
   .hero-person {
     margin-top: 27px;
@@ -2469,10 +2475,10 @@ dialog.image-dialog img {
   }
   .demo-top {
     padding: 15px;
-    font-size: 8px;
+    font-size: 10px;
   }
   .demo-badge {
-    font-size: 8px;
+    font-size: 10px;
   }
   .demo-tabs {
     flex-wrap: wrap;
@@ -2480,7 +2486,7 @@ dialog.image-dialog img {
     gap: 5px;
   }
   .demo-tabs button {
-    font-size: 10px;
+    font-size: 11px;
     padding: 6px;
   }
   #demo-body {
@@ -2492,7 +2498,7 @@ dialog.image-dialog img {
   }
   .demo-footer > span:first-child {
     max-width: none;
-    font-size: 9px;
+    font-size: 11px;
   }
   .demo-footer .hand {
     font-size: 19px;
@@ -2541,10 +2547,10 @@ dialog.image-dialog img {
     height: 245px;
   }
   .project-meta {
-    font-size: 9px;
+    font-size: 11px;
   }
   .project-meta span:last-child {
-    font-size: 8px;
+    font-size: 11px;
   }
   .quote-inner blockquote {
     font-size: 30px;
@@ -2745,6 +2751,13 @@ dialog.image-dialog img {
   }
 }
 @media (max-width: 680px) {
+  .dm-action {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .dm-row small {
+    font-size: 11.5px;
+  }
   .case-compare {
     grid-template-columns: 1fr;
   }
@@ -2791,7 +2804,7 @@ dialog.image-dialog img {
   }
   .hero-copy .eyebrow {
     margin-bottom: 22px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .hero-copy > p:not(.eyebrow) {
     font-size: 16px;
@@ -2821,11 +2834,11 @@ dialog.image-dialog img {
     border-radius: 8px;
   }
   .demo-top {
-    font-size: 9px;
+    font-size: 10px;
     padding: 16px 18px;
   }
   .demo-badge {
-    font-size: 9px;
+    font-size: 10px;
   }
   .demo-tabs {
     padding: 15px 15px 0;
@@ -2851,7 +2864,7 @@ dialog.image-dialog img {
   }
   .demo-footer > span:first-child {
     max-width: none;
-    font-size: 10px;
+    font-size: 11px;
   }
   .demo-stats {
     padding: 14px 15px;
@@ -2886,7 +2899,7 @@ dialog.image-dialog img {
   .experience-strip span:first-child {
     max-width: none;
     grid-column: 1/-1;
-    font-size: 9px;
+    font-size: 11px;
   }
   .experience-strip b {
     font-size: 13px;
@@ -2939,7 +2952,7 @@ dialog.image-dialog img {
     padding-inline: 0;
   }
   .item-number {
-    font-size: 10px;
+    font-size: 11px;
   }
   .section-end {
     text-align: left;
@@ -2971,10 +2984,10 @@ dialog.image-dialog img {
     padding: 24px;
   }
   .project-meta {
-    font-size: 9px;
+    font-size: 11px;
   }
   .project-meta span:last-child {
-    font-size: 8px;
+    font-size: 11px;
     max-width: 105px;
   }
   .project-card h3 {
@@ -2995,7 +3008,7 @@ dialog.image-dialog img {
     gap: 8px;
   }
   .artifact-label {
-    font-size: 8px;
+    font-size: 10px;
   }
   .mail-item {
     padding: 9px 13px;
@@ -3023,7 +3036,7 @@ dialog.image-dialog img {
     line-height: 1.25;
   }
   .quote-inner p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .quote-inner p span {
     display: block;
@@ -3070,7 +3083,7 @@ dialog.image-dialog img {
     font-size: 12px;
   }
   .explorer-foot {
-    font-size: 10px;
+    font-size: 12px;
   }
   .about-teaser {
     display: flex;
@@ -3181,7 +3194,7 @@ dialog.image-dialog img {
     font-size: 11px;
   }
   .footer-bottom {
-    font-size: 9px;
+    font-size: 12px;
     gap: 15px;
   }
   .page-intro {
@@ -3191,7 +3204,7 @@ dialog.image-dialog img {
     font-size: 49px;
   }
   .page-intro > .eyebrow {
-    font-size: 10px;
+    font-size: 11px;
     margin-bottom: 22px;
   }
   .page-intro > p:not(.eyebrow) {
@@ -3343,7 +3356,7 @@ dialog.image-dialog img {
     padding: 13px;
   }
   .image-enlarge > span {
-    font-size: 10px;
+    font-size: 11px;
     right: 7px;
     bottom: 7px;
     padding: 5px 8px;
@@ -3353,7 +3366,7 @@ dialog.image-dialog img {
     margin-top: 23px;
   }
   .case-facts .tag {
-    font-size: 10px;
+    font-size: 11px;
     padding: 5px 7px;
   }
   .case-narrative {
@@ -3521,7 +3534,7 @@ dialog.image-dialog img {
     font-size: 35px;
   }
   #dialog-content > .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
   #dialog-content p {
     font-size: 14px;
