@@ -1151,6 +1151,75 @@ const guides = [
     ],
     credits: "<p>The four-block template is the one from an Alpha Infra post in September 2026, adapted from Ben van Sprundel’s Ben AI video <a href=\"https://www.youtube.com/watch?v=HDmBwU5uvEE\" target=\"_blank\" rel=\"noopener noreferrer\">on Anthropic’s prompting guidance for Claude 5 models</a>, which is also the source of the rules in steps two, six, seven, and eight: give the whole job, interview yourself first, reasons not rules, avoid double-checking, and fix the voice once. Anthropic’s own <a href=\"https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview\" target=\"_blank\" rel=\"noopener noreferrer\">prompt engineering documentation</a> is the primary source and worth reading in full.</p><p>The utilities audit in step two is a real piece of professional work, described without the client, property, vendor, or figures involved; the times are the actual run. The interview prompt, the rewrite prompt, and the step order are this guide’s own.</p>",
   },
+  {
+    slug: "build-a-financial-model-you-can-audit",
+    kicker: "GUIDE 06",
+    title: "Build a financial model<br><em>you can audit.</em>",
+    plainTitle: "Build a financial model you can audit",
+    short: "Build a model with Claude Code that a reviewer, an auditor, or you next quarter can trace from any output back to its source, and rerun to the same answer. Eight steps, with the prompts and a one-page version to keep.",
+    lead: "A step-by-step method for building a financial model with an AI coding agent while keeping the audit trail intact. The agent profiles the data, drafts the formulas, runs the checks, and drafts the commentary. You set the question, pick the inputs you trust, approve every assumption, judge the business, and sign off. Three rules hold throughout: every number traces to a source you can open, every figure comes from a formula or a script, and a blank cell beats a plausible guess.",
+    time: "Depends on the model; most of the effort goes into steps three and four",
+    audience: "Finance teams, analysts, and owners who build models in spreadsheets and want AI to do more of the work without losing the ability to check it.",
+    download: { href: "/assets/auditable-financial-models-with-claude.pdf", label: "Download the one-page version (PDF)" },
+    needs: [
+      "<a href=\"https://docs.claude.com/en/docs/claude-code/overview\" target=\"_blank\" rel=\"noopener noreferrer\">Claude Code</a>, or another coding agent that can read and write files in a folder. The prompts below are written for Claude Code.",
+      "A project folder laid out like this: <code>CLAUDE.md</code> (the brief), <code>inputs/</code> (read-only), <code>assumptions.csv</code> (the register), <code>src/</code> (scripts), <code>checks/</code> (tests and the issues log), and <code>outputs/</code> (the workbook).",
+      "The raw exports the model will use, straight from the source systems and unedited.",
+      "Python, or Excel if you would rather keep the logic in live formulas.",
+    ],
+    steps: [
+      {
+        title: "Write the brief first",
+        body: "<p>Put the model’s purpose in a file called <code>CLAUDE.md</code> at the top of the project folder: the decision it supports, the outputs, the horizon, the currency, the units, the sign conventions, and what is out of scope. Claude Code reads this file at the start of every session, so the rules hold from one session to the next.</p><p>If you would rather not write it from scratch, have the agent interview you for it.</p>",
+        prompt: "Interview me to write CLAUDE.md for a financial model. Ask about the\ndecision it supports, the outputs, the horizon, the currency, the units,\nthe sign conventions, and what is out of scope. Ask one question at a\ntime. Then write the file and show it to me before saving.",
+        have: ["<code>CLAUDE.md</code> with the purpose, outputs, horizon, currency, units, sign conventions, and scope."],
+      },
+      {
+        title: "Lock the inputs",
+        body: "<p>Make the folder a git repository (<code>git init</code>). Raw exports go in <code>inputs/</code> and are never edited. Commit them before the agent touches anything, and note where each file came from and when it was pulled.</p><p>From here on, every number in the model traces back to a committed source.</p>",
+        tip: "Add a line to <code>CLAUDE.md</code> saying that <code>inputs/</code> is read-only, so the agent never cleans a file in place.",
+        have: ["A git repository with the raw exports committed in <code>inputs/</code>.", "A note of where each file came from and when it was pulled."],
+      },
+      {
+        title: "Diagnose before you model",
+        body: "<p>Ask the agent to profile the data and write an issues log: missing values, duplicates, totals that don’t tie to the source report, sign flips, stale dates. You decide how each issue is treated.</p><p>Nothing gets modelled until the log is closed. The prompt below is the one to open every new model with.</p>",
+        prompt: "Read CLAUDE.md and everything in inputs/. Before building anything,\nlist what is missing, every data issue you find, and every assumption\nthe model will need, with a proposed source for each. Mark each one\nknown or estimated. Then stop and wait for my approval.",
+        have: ["An issues log in <code>checks/</code>, with your decision recorded against every issue."],
+      },
+      {
+        title: "Plan, then register every assumption",
+        body: "<p>In plan mode, the agent proposes the structure and the calculation flow and lists every assumption before writing any code. The ones you approve go in a single register, <code>assumptions.csv</code>, with the value, unit, source, owner, date, and whether it is known or estimated.</p><p>Where the data can’t support a number, the cell stays blank and flagged.</p>",
+        prompt: "Use plan mode. Propose the structure of the model and the calculation\nflow from inputs/ to outputs/, and list every assumption it needs. Don't\nwrite any code yet. Once I approve, record each assumption in\nassumptions.csv with value, unit, source, owner, date, and known or\nestimated. Where the data can't support a number, leave it blank and\nflag it.",
+        have: ["An approved plan for the model’s structure.", "<code>assumptions.csv</code> holding every assumption, each with its source and owner."],
+      },
+      {
+        title: "Keep every calculation in code",
+        body: "<p>The agent writes the logic as Python scripts or live Excel formulas. A number typed into a chat reply never enters the model.</p><p>Use one script per schedule, reading only from <code>inputs/</code> and the register, with no hard-coded figures. Rerun it and the answer comes out the same every time.</p>",
+        prompt: "Build the model in src/, one script per schedule. Read only from inputs/\nand assumptions.csv, with no hard-coded figures. Write the results to\noutputs/. Then run everything twice and confirm the outputs match.",
+        have: ["Scripts in <code>src/</code> that rebuild every output from the inputs and the register.", "Outputs that come out the same on every rerun."],
+      },
+      {
+        title: "Make the checks part of the model",
+        body: "<p>Write tests that run with every change: the balance sheet balances, cash ties to the bank, opening plus movements equals closing, subtotals foot, intercompany nets to zero. Show them on a checks tab that turns red on any failure.</p><p>A model with a failing check isn’t finished.</p>",
+        prompt: "Write tests in checks/ that run with every change: the balance sheet\nbalances, cash ties to the bank, opening plus movements equals closing,\nsubtotals foot, and intercompany nets to zero. Add a checks tab to the\nworkbook that shows each result and turns red on any failure. Run them\nand report any that fail.",
+        have: ["Tests in <code>checks/</code> that run on every change.", "A checks tab in the workbook, all green."],
+      },
+      {
+        title: "Review in a fresh session",
+        body: "<p>The session that built the model doesn’t review it. Give a new session, or a subagent, only the brief and the repository. It recomputes the headline outputs on its own, traces three numbers back to source, and lists anything it can’t explain.</p><p>The builder never checks its own work.</p>",
+        prompt: "You did not build this model. Read CLAUDE.md and the repository.\nRecompute the headline outputs on your own, trace three numbers back to\ntheir source files in inputs/, and list anything you can't explain.\nDon't change any files.",
+        tip: "In Claude Code, run <code>/code-review</code> on the changes before each release as well.",
+        have: ["An independent review with the headline outputs recomputed and three numbers traced to source.", "A list of anything unexplained, resolved before release."],
+      },
+      {
+        title: "Version, sign off, hand over",
+        body: "<p>Commit each change with the reason in the message, and tag every version that leaves your hands. Each release carries the outputs, the assumptions register, the checks report, the issues log, and a bridge of what moved since last time.</p><p>Any commentary the AI wrote is labelled as such, and a person signs off before anything ships.</p>",
+        prompt: "Prepare the release. Commit the changes with the reason in the message\nand tag the version. Assemble the release pack: the outputs, the\nassumptions register, the checks report, the issues log, and a bridge\nof what moved since the last version. Label any commentary you wrote as\nAI-written. Then stop and wait for my sign-off.",
+        have: ["A tagged version with its release pack.", "Your sign-off, recorded against the version."],
+      },
+    ],
+    credits: "<p>This guide is the web version of an Alpha Infra one-page method, written in November 2026. You can <a href=\"/assets/auditable-financial-models-with-claude.pdf\">download the one-page version</a> to keep beside you while you build.</p><p>The controls are the ones auditors and reviewers already rely on: source data that can’t be edited, a register of assumptions with owners, tests that tie the numbers out, a reviewer separate from the builder, and a sign-off before release. The prompts are this guide’s own.</p>",
+  },
 ];
 const guideIndexUrl = "/resources/";
 const guideUrl = (g) => guideIndexUrl + g.slug + "/";
@@ -1164,7 +1233,7 @@ function guidePage(g) {
       return `<section class="guide-step" id="step-${i + 1}"><div class="step-head"><span class="item-number">STEP ${String(i + 1).padStart(2, "0")} OF ${String(n).padStart(2, "0")}</span><h2>${s.title}</h2></div><div class="prose">${s.body}</div>${s.prompt ? promptBlock(s.prompt) : ""}${s.tip ? `<p class="guide-tip"><span>TIP</span>${s.tip}</p>` : ""}<div class="guide-have"><span>YOU SHOULD NOW HAVE</span><ul class="check-list">${s.have.map((h) => `<li>${h}</li>`).join("")}</ul></div>${next}</section>`;
     })
     .join("");
-  return `<section class="page-intro wrap guide-intro"><a class="breadcrumb" href="${guideIndexUrl}">Guides / ${g.plainTitle}</a>${eyebrow(g.kicker)}<h1>${g.title}</h1><p>${g.lead}</p><dl class="guide-meta"><div><dt>STEPS</dt><dd>${n}</dd></div><div><dt>TIME</dt><dd>${g.time}</dd></div><div><dt>WHO IT’S FOR</dt><dd>${g.audience}</dd></div></dl></section><div class="wrap guide-layout">${nav}<div class="guide-body"><section class="guide-step guide-needs" id="before-you-start"><div class="step-head"><span class="item-number">BEFORE YOU START</span><h2>What you need.</h2></div><ul class="check-list">${g.needs.map((x) => `<li>${x}</li>`).join("")}</ul><a class="text-link next-step" href="#step-1">Start with step one ${arrow}</a></section>${steps}<section class="guide-step guide-credits" id="credits"><div class="step-head"><span class="item-number">CREDITS AND SOURCES</span><h2>Where this comes from.</h2></div><div class="prose">${g.credits}</div></section></div></div>${cta("Would rather have it built<br>with you?", "Bring the idea, or the job you want off your desk. We can run the same steps together, or I can build it and hand it over.")}`;
+  return `<section class="page-intro wrap guide-intro"><a class="breadcrumb" href="${guideIndexUrl}">Guides / ${g.plainTitle}</a>${eyebrow(g.kicker)}<h1>${g.title}</h1><p>${g.lead}</p><dl class="guide-meta"><div><dt>STEPS</dt><dd>${n}</dd></div><div><dt>TIME</dt><dd>${g.time}</dd></div><div><dt>WHO IT’S FOR</dt><dd>${g.audience}</dd></div></dl>${g.download ? `<p class="guide-download">${link(g.download.href, g.download.label, "text-link")}</p>` : ""}</section><div class="wrap guide-layout">${nav}<div class="guide-body"><section class="guide-step guide-needs" id="before-you-start"><div class="step-head"><span class="item-number">BEFORE YOU START</span><h2>What you need.</h2></div><ul class="check-list">${g.needs.map((x) => `<li>${x}</li>`).join("")}</ul><a class="text-link next-step" href="#step-1">Start with step one ${arrow}</a></section>${steps}<section class="guide-step guide-credits" id="credits"><div class="step-head"><span class="item-number">CREDITS AND SOURCES</span><h2>Where this comes from.</h2></div><div class="prose">${g.credits}</div></section></div></div>${cta("Would rather have it built<br>with you?", "Bring the idea, or the job you want off your desk. We can run the same steps together, or I can build it and hand it over.")}`;
 }
 const resources = `<section class="page-intro wrap">${eyebrow("GUIDES")}<h1>Step-by-step guides<br><em>for building with AI.</em></h1><p>Practical guides for people who want to build things with AI agents themselves. Each one is a sequence you can follow from start to finish, with the prompts and templates included. More are added as the work produces them.</p></section><section class="wrap guide-grid">${guides.map((g) => `<article class="guide-card"><span class="guide-card-kicker">${g.kicker}</span><h2><a href="${guideUrl(g)}">${g.plainTitle}</a></h2><p>${g.short}</p><div class="guide-card-meta"><span>${g.steps.length} steps</span><span>${g.time}</span></div>${link(guideUrl(g), "Start the guide", "text-link")}</article>`).join("")}</section><section class="wrap exploration-note"><p>Want a guide on something in particular? <a href="/contact/">Ask</a>, and if enough people want it, it gets written.</p></section>${cta()}`;
 const redirects = [
@@ -1295,7 +1364,7 @@ const pages = [
 ];
 await mkdir(join(out, "assets"), { recursive: true });
 await Promise.all(
-  ["david-bunn.jpg", "entec-sales-hub.webp", "alpha-infra-logo.svg", "margin-note.svg", "mark.svg", "og.png", "market-scorecard.webp", "ai-resource-hub.webp", "deal-terms-benchmarks.webp"].map((f) =>
+  ["david-bunn.jpg", "entec-sales-hub.webp", "alpha-infra-logo.svg", "margin-note.svg", "mark.svg", "og.png", "market-scorecard.webp", "ai-resource-hub.webp", "deal-terms-benchmarks.webp", "auditable-financial-models-with-claude.pdf"].map((f) =>
     copyFile(join(root, "assets", f), join(out, "assets", f)),
   ),
 );

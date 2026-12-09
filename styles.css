@@ -3591,6 +3591,9 @@ dialog.image-dialog img {
   color: var(--ink);
   line-height: 1.5;
 }
+.guide-download {
+  margin: 24px 0 0;
+}
 .guide-layout {
   display: grid;
   grid-template-columns: 240px 1fr;
